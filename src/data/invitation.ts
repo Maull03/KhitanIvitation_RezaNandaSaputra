@@ -47,10 +47,10 @@ export const invitation: InvitationConfig = {
 
   // Detail (2.png + 3.png)
   detailIntro:
-    'Dengan penuh rasa syukur dan memohon rahmat dan ridho Allah SWT. Izinkan kami berbagi kebahagiaan dalam acara walimatul khitan putra kami yang Insya Allah akan dilaksanakan pada:',
+    'Dengan penuh rasa syukur serta memohon rahmat dan rida Allah Swt., izinkan kami berbagi kebahagiaan dalam acara walimatul khitan putra kami yang insyaallah akan dilaksanakan pada:',
   countdownTitle: 'Menuju Hari Bahagia',
   closingPrayer:
-    'Kehadiran Adalah Silaturahmi, Restu Adalah Do’a, Keikhlasan adalah Ketulusan Hati, Maka Tiada Yang Membuat Kami Lebih Berbahagia Selain Kehadiran Yang Diiringi Dengan Do’a Restu.',
+    'Kehadiran adalah silaturahmi, restu adalah doa, dan keikhlasan adalah ketulusan hati. Oleh karena itu, tiada yang membuat kami lebih berbahagia selain kehadiran yang diiringi doa restu.',
   closingThanks:
     'Atas Kehadiran Dan Do’a Restu Bapak/Ibu/Saudara/i Kami Ucapkan Terima kasih.',
   closingSalam: 'Wassalamualaikum Warahmatullahi Wabarakatuh .',
@@ -58,8 +58,8 @@ export const invitation: InvitationConfig = {
     dayName: 'Minggu',
     day: '20',
     monthYear: 'Desember 2026',
-    timeText: '19.00 WIB s/d Selesai',
-    startISO: '2026-12-20T19:00:00+07:00',
+    timeText: '09.00 WIB s/d Selesai',
+    startISO: '2026-12-20T09:00:00+07:00',
   },
   location: {
     address: 'Blok Puhun RT 10 RW 03 Desa Cipinang, Beber, Cirebon',
