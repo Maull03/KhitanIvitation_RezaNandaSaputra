@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 
 export interface MusicConfig {
   src: string;
@@ -8,10 +8,7 @@ export interface MusicConfig {
 }
 
 export interface UseMusicResult {
-  isAvailable: boolean;
-  isPlaying: boolean;
   startOnUserGesture: () => void;
-  toggle: () => void;
 }
 
 export function useMusic(config: MusicConfig): UseMusicResult {
@@ -19,11 +16,8 @@ export function useMusic(config: MusicConfig): UseMusicResult {
   const startAt = Math.max(0, config.startAt ?? 0);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const wasPlayingBeforeHideRef = useRef(false);
-  const userPausedRef = useRef(false);
   const hasSeekedInitialRef = useRef(false);
-
-  const [isAvailable, setIsAvailable] = useState(hasSrc);
-  const [isPlaying, setIsPlaying] = useState(false);
+  const isAvailableRef = useRef(hasSrc);
 
   const applyInitialSeek = useCallback(
     (audio: HTMLAudioElement) => {
@@ -60,16 +54,10 @@ export function useMusic(config: MusicConfig): UseMusicResult {
 
       audio.addEventListener('play', () => {
         applyInitialSeek(audio);
-        setIsPlaying(true);
-      });
-
-      audio.addEventListener('pause', () => {
-        setIsPlaying(false);
       });
 
       audio.addEventListener('error', () => {
-        setIsPlaying(false);
-        setIsAvailable(false);
+        isAvailableRef.current = false;
       });
 
       audioRef.current = audio;
@@ -80,7 +68,7 @@ export function useMusic(config: MusicConfig): UseMusicResult {
 
   const tryPlay = useCallback(
     (onSuccess?: () => void): void => {
-      if (!hasSrc || userPausedRef.current) return;
+      if (!hasSrc || !isAvailableRef.current) return;
       const audio = ensureAudio();
       if (!audio) return;
 
@@ -98,9 +86,8 @@ export function useMusic(config: MusicConfig): UseMusicResult {
             onSuccess?.();
           })
           .catch(() => {
-            setIsPlaying(false);
             if (audio.error) {
-              setIsAvailable(false);
+              isAvailableRef.current = false;
             }
           });
       }
@@ -109,39 +96,15 @@ export function useMusic(config: MusicConfig): UseMusicResult {
   );
 
   const startOnUserGesture = useCallback(() => {
-    userPausedRef.current = false;
     tryPlay();
   }, [tryPlay]);
 
-  const toggle = useCallback(() => {
-    if (!isAvailable) return;
-    const audio = ensureAudio();
-    if (!audio) return;
-
-    if (audio.paused) {
-      userPausedRef.current = false;
-      applyInitialSeek(audio);
-      const playPromise = audio.play();
-      if (playPromise && typeof playPromise.catch === 'function') {
-        playPromise.catch(() => {
-          setIsPlaying(false);
-          if (audio.error) {
-            setIsAvailable(false);
-          }
-        });
-      }
-    } else {
-      userPausedRef.current = true;
-      audio.pause();
-    }
-  }, [applyInitialSeek, ensureAudio, isAvailable]);
-
-  // Attempt autoplay on load; if browser blocks unmuted autoplay, keep
-  // valid user-activation listeners active until playback actually succeeds.
+  // Autoplay on load; if blocked by browser policy, play seamlessly on first user interaction.
   useEffect(() => {
     if (!hasSrc) return;
 
     const unlockEvents: Array<keyof WindowEventMap> = [
+      'pointerdown',
       'click',
       'touchend',
       'keydown',
@@ -154,10 +117,6 @@ export function useMusic(config: MusicConfig): UseMusicResult {
     };
 
     const onFirstGesture = () => {
-      if (userPausedRef.current) {
-        cleanupListeners();
-        return;
-      }
       tryPlay(cleanupListeners);
     };
 
@@ -186,14 +145,13 @@ export function useMusic(config: MusicConfig): UseMusicResult {
       } else if (
         document.visibilityState === 'visible' &&
         wasPlayingBeforeHideRef.current &&
-        isAvailable &&
-        !userPausedRef.current
+        isAvailableRef.current
       ) {
         wasPlayingBeforeHideRef.current = false;
         const playPromise = audio.play();
         if (playPromise && typeof playPromise.catch === 'function') {
           playPromise.catch(() => {
-            setIsPlaying(false);
+            // Keep silent if browser blocks resume after tab switch
           });
         }
       }
@@ -203,7 +161,7 @@ export function useMusic(config: MusicConfig): UseMusicResult {
     return () => {
       document.removeEventListener('visibilitychange', onVisibilityChange);
     };
-  }, [isAvailable]);
+  }, []);
 
   useEffect(() => {
     return () => {
@@ -217,9 +175,6 @@ export function useMusic(config: MusicConfig): UseMusicResult {
   }, []);
 
   return {
-    isAvailable,
-    isPlaying,
     startOnUserGesture,
-    toggle,
   };
 }

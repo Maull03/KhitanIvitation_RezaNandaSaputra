@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Cover } from './components/Cover';
 import { Detail } from './components/Detail';
 import { Frame } from './components/Frame';
-import { MusicPlayer } from './components/MusicPlayer';
 import { invitation } from './data/invitation';
 import { useGuestName } from './hooks/useGuestName';
 import { useMusic } from './hooks/useMusic';
@@ -77,12 +76,6 @@ export function App() {
           />
         </div>
       )}
-      <MusicPlayer
-        visible={music.isAvailable}
-        isAvailable={music.isAvailable}
-        isPlaying={music.isPlaying}
-        onToggle={music.toggle}
-      />
     </Frame>
   );
 }
