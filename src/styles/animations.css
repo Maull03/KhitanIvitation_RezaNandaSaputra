@@ -1,0 +1,145 @@
+/* AOS-style scroll & entrance reveal */
+.aos-item {
+  opacity: 0;
+  transition-property: opacity, transform;
+  transition-duration: 0.7s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--aos-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.aos-fade-up {
+  transform: translateY(3.2cqw);
+}
+
+.aos-fade-down {
+  transform: translateY(-2.4cqw);
+}
+
+.aos-zoom-fade {
+  transform: translateY(2.4cqw) scale(0.95);
+}
+
+.aos-item.aos-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Shared gentle SVG/illustration loops */
+@keyframes svgFloatGentle {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-0.75cqw) scale(1.012);
+  }
+}
+
+@keyframes detailPhotoAlive {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 0.7cqw 1.6cqw rgba(176, 129, 62, 0.14));
+  }
+  50% {
+    transform: translateY(-1.25cqw) scale(1.022);
+    filter: drop-shadow(0 1.8cqw 3cqw rgba(176, 129, 62, 0.28));
+  }
+}
+
+@keyframes svgPinFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-0.9cqw);
+  }
+}
+
+@keyframes mandalaSpinCW {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes mandalaSpinCCW {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes kidSwayLeft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-1cqw) rotate(1.1deg);
+  }
+}
+
+@keyframes kidSwayRightMirror {
+  0%,
+  100% {
+    transform: scaleX(-1) translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: scaleX(-1) translateY(-1cqw) rotate(-1.1deg);
+  }
+}
+
+@keyframes gununganSwayLeft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-0.45cqw) rotate(1.8deg);
+  }
+}
+
+@keyframes gununganSwayRight {
+  0%,
+  100% {
+    transform: scaleX(-1) translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: scaleX(-1) translateY(-0.45cqw) rotate(1.8deg);
+  }
+}
+
+@keyframes gununganBackSwayLeft {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-0.35cqw) rotate(-1.3deg);
+  }
+}
+
+@keyframes gununganBackSwayRight {
+  0%,
+  100% {
+    transform: scaleX(-1) translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: scaleX(-1) translateY(-0.35cqw) rotate(-1.3deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aos-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

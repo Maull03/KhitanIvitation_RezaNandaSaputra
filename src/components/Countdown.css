@@ -1,0 +1,35 @@
+.countdown {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.9cqw;
+}
+
+.countdown-box {
+  width: 10.4cqw;
+  height: 10.1cqw;
+  border-radius: 2.2cqw;
+  background-color: var(--gold-primary);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 0.3cqw;
+}
+
+.countdown-value {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 4.8cqw;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-label {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 2.4cqw;
+  line-height: 1.1;
+  margin-top: 0.2cqw;
+}

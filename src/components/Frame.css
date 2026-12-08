@@ -1,0 +1,27 @@
+.viewport-shell {
+  min-height: 100svh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background-color: var(--desktop-bg);
+}
+
+.frame {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100svh;
+  container-type: inline-size;
+  background-color: var(--white);
+  background-image: url('../assets/pattern-bg.webp');
+  background-repeat: repeat-y;
+  background-position: top center;
+  background-size: 100cqw auto;
+  overflow-x: hidden;
+}
+
+@media (min-width: 481px) {
+  .frame {
+    box-shadow: 0 8px 40px rgba(176, 129, 62, 0.14);
+  }
+}

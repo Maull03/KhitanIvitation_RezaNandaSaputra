@@ -1,0 +1,21 @@
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38.6cqw;
+  margin: 0 auto;
+  color: var(--gold-light);
+}
+
+.divider-star {
+  width: 1.4cqw;
+  height: 1.4cqw;
+  flex-shrink: 0;
+}
+
+.divider-line {
+  flex: 1;
+  height: 0.16cqw;
+  background-color: var(--gold-light);
+  margin: 0 0.8cqw;
+}
